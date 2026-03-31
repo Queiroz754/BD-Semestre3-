@@ -21,7 +21,8 @@ CREATE TABLE Usuario (
     Email NVARCHAR(150) NOT NULL,
     Senha VARBINARY(32) NOT NULL,
     TipoUsuario INT NOT NULL,
-    StatusUsuario BIT DEFAULT 1
+    StatusUsuario BIT DEFAULT 1,
+    PrimeiroAcesso BIT NOT NULL DEFAULT 1
 );
 GO
 
