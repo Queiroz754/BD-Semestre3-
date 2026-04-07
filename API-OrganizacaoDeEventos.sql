@@ -26,7 +26,7 @@ CREATE TABLE Usuario (
 );
 GO
 
-CREATE TABLE Especilidade (
+CREATE TABLE Especialidade (
     IDUsuario INT FOREIGN KEY REFERENCES Usuario(UsuarioID),
     Especialidade NVARCHAR(120) NOT NULL
 );
@@ -59,3 +59,23 @@ BEGIN
         ON d.UsuarioID = a.UsuarioID;
     END
     GO
+
+    AlTER TABLE Especilidade 
+    ADD IDEspecialidade INT PRIMARY KEY IDENTITY(1,1);
+
+    AlTER TABLE Usuario 
+    ADD IDNomeEspecialidade DATE;
+
+    AlTER TABLE Especilidade 
+    DROP COLUMN IDEspecialidade;
+
+    ALTER TABLE Especilidade -- (Ou o nome da sua tabela que deu erro)
+DROP CONSTRAINT FK__Especilid__IDUsu__60A75C0F;
+
+SELECT * FROM Especialidade
+
+EXEC sp_rename 'Especilidade', 'Especialidade';
+
+EXEC sp_rename 'Especialidade.Especialidade', 'NomeEspecialidade', 'COLUMN';
+
+INSERT INTO Especialidade(NomeEspecialidade) VALUES ('teste')
